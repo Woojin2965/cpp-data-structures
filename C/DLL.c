@@ -29,6 +29,7 @@ void addFront(dll* lst, int value) {
         lst->head = add;
     } else {
         add->next = lst->head;
+        lst->head->prev = add;
         lst->head = add;
     }
 }
