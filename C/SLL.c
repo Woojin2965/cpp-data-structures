@@ -52,30 +52,66 @@ void addEnd(llist* lst, int val) {
     }
 }
 
-// Removing integer from start and end.
-void removeInt(llist* lst) {
+// Removing node from start and end.
+void removeFront(llist* lst) {
     if (lst->head == NULL) {
         return;
     }
-
-
+    
+    node* cur = lst->head;
+    if (cur->next != NULL) {
+        lst->head = cur->next;
+        free(cur);
+    } else {
+        lst->head = NULL;
+        free(cur);
+    }
 }
 
-// Removing all duplicates
-void removeDuplicates(llist* lst) {
+void removeLast(llist* lst) {
     if (lst->head == NULL) {
         return;
     }
 
     node* cur = lst->head;
     node* prev = NULL;
+    if (cur->next == NULL) {
+        lst->head = NULL;
+        free(cur);
+        return;
+    }
     while(cur->next != NULL) {
         prev = cur;
         cur = cur->next;
-        if (prev->data == cur->data) {
-            free(prev);
-            lst->head = cur;
+    }
+    prev->next = NULL;
+    free(cur);
+}
+
+// Removing all duplicates
+void removeDuplicates(llist* lst) {
+    if(lst->head == NULL) {
+        return;
+    }
+    
+    node* pivot = lst->head;
+    node* cur = NULL;
+    node* prev = NULL;
+    while (pivot != NULL) {
+        prev = pivot;
+        cur = prev->next;
+        while (cur != NULL) {
+            if (pivot->data == cur->data) {
+                node* next = cur->next;
+                prev->next = next;
+                free(cur);
+                cur = next;
+            } else {
+                prev = cur;
+                cur = cur->next;
+            }
         }
+        pivot = pivot->next;
     }
 }
 
