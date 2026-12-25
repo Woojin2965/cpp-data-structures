@@ -66,6 +66,7 @@ void removeFront(dll* lst) {
         free(cur);
     } else {
         free(cur);
+        lst->head = NULL;
     }
 }
 
@@ -76,8 +77,8 @@ void removeEnd(dll* lst) {
 
     node* cur = lst->head;
     if (lst->head->next == NULL) {
-        cur->next = NULL;
         free(cur);
+        lst->head = NULL;
         return;
     }
     while (cur->next != NULL) {
@@ -100,12 +101,18 @@ void removeDuplicates(dll* lst) {
         cur = pivot->next;
         prev = pivot;
         while (cur != NULL) {
-            node* next = cur->next;
-            prev->next = next;
-            next->prev = prev;
-            free(cur);
-            cur = next;
-            next = cur->next;
+            if (pivot->data == cur->data) {
+                node* next = cur->next;
+                prev->next = next;
+                if (next != NULL) {
+                next->prev = prev;
+                }
+                free(cur);
+                cur = next;
+            } else {
+                prev = cur;
+                cur = cur->next;
+            }
         }
         pivot = pivot->next;
     }
