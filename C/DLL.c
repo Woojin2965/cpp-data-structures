@@ -190,3 +190,64 @@ void destroy(dll* lst) {
 
 // Searching for an integer in the list.
 // After reviewing binary search.
+
+// Linear search, O(n).
+// Return the index. If couldn't find, return -1;
+int linSearch(dll* lst, int target) {
+    if (lst->head == NULL) {
+        return -1;
+    }
+
+    int index = 0;
+    node* cur = lst->head;
+    while (cur != NULL) {
+        if (cur->data == target) {
+            return index;
+        }
+        ++index;
+        cur = cur->next;
+    }
+    return -1;
+}
+
+// Need to make shorter later, but somehow it works
+void insert(dll* lst, int value, int index) {
+    int len = 0;
+    node* cur = lst->head;
+
+    while (cur != NULL) {
+        ++len;
+        cur = cur->next;
+    }
+
+    if (len < index) {
+        return;
+    }
+
+    node* add = malloc(sizeof(node));
+    add->data = value;
+    add->next = NULL;
+    add->prev = NULL;
+
+    node* prev = NULL;
+    cur = lst->head;
+    for (int i = 0; i < index; ++i) {
+        prev = cur;
+        cur = cur->next;
+    }
+    if (index == 0) {
+        lst->head = add;
+        add->next = cur;
+        if (cur != NULL) {
+            cur->prev = add;
+        }
+    } else if (index == len) {
+        prev->next = add;
+        add->prev = prev;
+    } else{
+        prev->next = add;
+        cur->prev = add;
+        add->next = cur;
+        add->prev = prev;
+    }
+}
